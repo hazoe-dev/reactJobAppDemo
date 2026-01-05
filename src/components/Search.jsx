@@ -1,7 +1,6 @@
 import {
     AppBar,
     Toolbar,
-    Box,
     Card,
     Grid,
     Typography, CardContent, Stack, Chip,
@@ -70,11 +69,16 @@ const Search = () => {
                                 Experience: {p.reqExperience} years
                             </Typography>
 
-                            <Stack direction="row" spacing={1} mt={2} flexWrap="wrap">
-                                Skills: {p.postTechStack.map((s, i) => (
-                                <Chip key={i} label={s} size="small"/>
-                            ))}
+                            <Stack direction="row" spacing={1} mt={2} flexWrap="wrap" alignItems="center">
+                                <Typography variant="body2" fontWeight={500}>
+                                    Skills:
+                                </Typography>
+
+                                {p.postTechStack?.map((s) => (
+                                    <Chip key={`${p.id}-${s}`} label={s} size="small" />
+                                ))}
                             </Stack>
+
                         </CardContent>
                     </Card>
                 </Grid>
