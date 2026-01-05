@@ -4,10 +4,10 @@ import {
     Box,
     Card,
     Grid,
-    Typography,
+    Typography, CardContent, Stack, Chip,
 } from "@mui/material";
 import axios from "axios";
-import  {useEffect, useState} from 'react'
+import {useEffect, useState} from 'react'
 
 
 const Search = () => {
@@ -23,49 +23,62 @@ const Search = () => {
     }, []);
 
     return (
-        <Grid container spacing={2} sx={{margin: "2%"}}>
-            <Box sx={{flexGrow: 1}}>
-                <AppBar position="static">
+        <Grid container spacing={3} sx={{p: 2}}>
+            {/* Header */}
+            <Grid item xs={12}>
+                <AppBar position="static" elevation={1}>
                     <Toolbar>
-
-                        <Typography variant="h6" align='center' component="div" sx={{flexGrow: 1}}>
+                        <Typography variant="h6" sx={{flexGrow: 1}} align="center">
                             Job Portal
                         </Typography>
                     </Toolbar>
                 </AppBar>
-            </Box>
-            <Grid item xs={12} sx={{mt: 2}} md={12} lg={12}>
             </Grid>
-            {post?.map((p) => {
-                return (
-                    <Grid key={p.id} item xs={12} md={6} lg={4}>
-                        <Card sx={{padding: "3%", overflow: "hidden", width: "84%"}}>
-                            <Typography
-                                variant="h5"
-                                sx={{fontSize: "2rem", fontWeight: "600"}}
-                            >
+
+            {/* Job cards */}
+            {post?.map((p) => (
+                <Grid key={p.id} item xs={12} sm={6} lg={4}>
+                    <Card
+                        sx={{
+                            height: "100%",
+                            transition: "0.3s",
+                            "&:hover": {
+                                transform: "translateY(-4px)",
+                                boxShadow: 6,
+                            },
+                        }}
+                    >
+                        <CardContent>
+                            <Typography variant="h6" fontWeight={600} gutterBottom>
                                 {p.postProfile}
                             </Typography>
-                            <Typography sx={{color: "#585858", marginTop: "2%"}} variant="body">
-                                Description: {p.postDesc}
-                            </Typography>
-                            <br/>
-                            <br/>
-                            <Typography variant="h6">
-                                Years of Experience: {p.reqExperience} years
+
+                            <Typography
+                                variant="body2"
+                                color="text.secondary"
+                                sx={{
+                                    display: "-webkit-box",
+                                    WebkitLineClamp: 3,
+                                    WebkitBoxOrient: "vertical",
+                                    overflow: "hidden",
+                                }}
+                            >
+                                {p.postDesc}
                             </Typography>
 
-                            <Typography gutterBottom variant="body">Skills : </Typography>
-                            {p.postTechStack?.map((s) => (
-                                <Typography key={s} variant="body2" gutterBottom>
-                                    {s}
-                                </Typography>
+                            <Typography variant="subtitle2" mt={2}>
+                                Experience: {p.reqExperience} years
+                            </Typography>
+
+                            <Stack direction="row" spacing={1} mt={2} flexWrap="wrap">
+                                Skills: {p.postTechStack.map((s, i) => (
+                                <Chip key={i} label={s} size="small"/>
                             ))}
-
-                        </Card>
-                    </Grid>
-                );
-            })}
+                            </Stack>
+                        </CardContent>
+                    </Card>
+                </Grid>
+            ))}
         </Grid>
     )
 }
